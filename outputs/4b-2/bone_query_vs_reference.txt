@@ -1,0 +1,86 @@
+# bone_query_vs_reference
+# 2026-10-10 01:26:20 — Unity EditMode test, headless (no play mode)
+
+900 points per bone, bone-local frame, metres. Errors are the worst over the points in each band.
+Reference: surface by bisection on the A.7 field in double precision, nearest point by search,
+normal by finite differences. Reference accuracy is about 0.001 mm and 0.05 deg.
+Pass marks (default correction, within 2 mm of the surface): distance 0.020 mm, closest point 0.100 mm, normal 0.50 deg.
+Bands further out are reported, not asserted: nothing in contact sits there.
+
+== Femur ==  reference cloud: 19200 surface points, 1118 of them in a blend
+  Clear of blends:
+    correction               band          points   dist err (mm)  point err (mm)  normal err (deg)
+    no correction            within 2 mm      144         0.00002         0.00190            0.0079
+    no correction            2 to 10 mm       141         0.16065         1.13425            8.8619
+    no correction            10 to 30 mm      165         1.46417         9.11867           25.7783
+    1 step from the point    within 2 mm      144         0.00002         0.00190            0.0079
+    1 step from the point    2 to 10 mm       141         0.50738         1.27881            8.8619
+    1 step from the point    10 to 30 mm      165         1.46417         9.11867           25.7783
+    +1 step on surface       within 2 mm      144         0.00002         0.00190            0.0079
+    +1 step on surface       2 to 10 mm       141         0.00060         1.21037            0.3204
+    +1 step on surface       10 to 30 mm      165         1.46417         9.11867           25.7783
+    +2 steps (default)       within 2 mm      144         0.00002         0.00190            0.0079
+    +2 steps (default)       2 to 10 mm       141         0.00004         0.04108            0.0837
+    +2 steps (default)       10 to 30 mm      165         1.46417         9.11867           25.7783
+  In a blended valley:
+    correction               band          points   dist err (mm)  point err (mm)  normal err (deg)
+    no correction            within 2 mm      156         0.33279         0.33314            5.3207
+    no correction            2 to 10 mm       159         1.62061         3.87577           25.4651
+    no correction            10 to 30 mm      135         1.64628         5.11716           27.1009
+    1 step from the point    within 2 mm      156         0.04994         0.17819            5.3207
+    1 step from the point    2 to 10 mm       159         0.22591         3.90693           25.4651
+    1 step from the point    10 to 30 mm      135         1.64628         5.11716           27.1009
+    +1 step on surface       within 2 mm      156         0.00061         0.17278            0.6070
+    +1 step on surface       2 to 10 mm       159         0.14740         3.93670           23.1939
+    +1 step on surface       10 to 30 mm      135         1.64628         5.11716           27.1009
+    +2 steps (default)       within 2 mm      156         0.00004         0.01774            0.1015
+    +2 steps (default)       2 to 10 mm       159         0.13145         3.59078           20.5393
+    +2 steps (default)       10 to 30 mm      135         1.64628         5.11716           27.1009
+  Control: with no correction the valley distance error is 0.3328 mm, 16.6x the pass mark (must be over 5x).
+
+== Tibia ==  reference cloud: 19200 surface points, 5985 of them in a blend
+  Clear of blends:
+    correction               band          points   dist err (mm)  point err (mm)  normal err (deg)
+    no correction            within 2 mm      112         0.00001         0.00185            0.0873
+    no correction            2 to 10 mm       113         0.00111         0.02544            0.3342
+    no correction            10 to 30 mm      116         2.38150        10.26478           20.5847
+    1 step from the point    within 2 mm      112         0.00001         0.00185            0.0873
+    1 step from the point    2 to 10 mm       113         0.00452         0.02583            0.3342
+    1 step from the point    10 to 30 mm      116         2.38150        10.26478           20.5847
+    +1 step on surface       within 2 mm      112         0.00001         0.00185            0.0873
+    +1 step on surface       2 to 10 mm       113         0.00002         0.02545            0.0704
+    +1 step on surface       10 to 30 mm      116         2.38150        10.26478           20.5847
+    +2 steps (default)       within 2 mm      112         0.00001         0.00186            0.0873
+    +2 steps (default)       2 to 10 mm       113         0.00001         0.00535            0.0151
+    +2 steps (default)       10 to 30 mm      116         2.38150        10.26478           20.5847
+  In a blended valley:
+    correction               band          points   dist err (mm)  point err (mm)  normal err (deg)
+    no correction            within 2 mm      188         0.38651         0.51453           11.2350
+    no correction            2 to 10 mm       187         1.17911         1.51547            8.1143
+    no correction            10 to 30 mm      184         2.04522         8.22427           23.0468
+    1 step from the point    within 2 mm      188         0.08775         0.39786           11.2350
+    1 step from the point    2 to 10 mm       187         0.21379         1.29375            8.1143
+    1 step from the point    10 to 30 mm      184         2.04522         8.22427           23.0468
+    +1 step on surface       within 2 mm      188         0.00276         0.39524            0.4653
+    +1 step on surface       2 to 10 mm       187         0.06003         1.27639            5.1585
+    +1 step on surface       10 to 30 mm      184         2.04522         8.22427           23.0468
+    +2 steps (default)       within 2 mm      188         0.00001         0.01573            0.1966
+    +2 steps (default)       2 to 10 mm       187         0.09485         0.68604            7.3264
+    +2 steps (default)       10 to 30 mm      184         2.04522         8.22427           23.0468
+  Control: with no correction the valley distance error is 0.3865 mm, 19.3x the pass mark (must be over 5x).
+
+== Patella ==  reference cloud: 19200 surface points, 0 of them in a blend
+  Clear of blends:
+    correction               band          points   dist err (mm)  point err (mm)  normal err (deg)
+    no correction            within 2 mm      300         0.00000         0.00187            0.1910
+    no correction            2 to 10 mm       300         0.00000         0.00377            0.1720
+    no correction            10 to 30 mm      300         0.00000         0.00341            0.0946
+    1 step from the point    within 2 mm      300         0.00000         0.00187            0.1910
+    1 step from the point    2 to 10 mm       300         0.00000         0.00377            0.1720
+    1 step from the point    10 to 30 mm      300         0.00000         0.00341            0.0946
+    +1 step on surface       within 2 mm      300         0.00000         0.00187            0.1910
+    +1 step on surface       2 to 10 mm       300         0.00000         0.00377            0.1720
+    +1 step on surface       10 to 30 mm      300         0.00000         0.00341            0.0946
+    +2 steps (default)       within 2 mm      300         0.00000         0.00187            0.1910
+    +2 steps (default)       2 to 10 mm       300         0.00000         0.00377            0.1720
+    +2 steps (default)       10 to 30 mm      300         0.00000         0.00341            0.0946

@@ -1,0 +1,23 @@
+# Normalize line endings; avoids LF/CRLF churn now that this repo moves between WSL and Windows
+* text=auto
+
+# Unity YAML/text assets - keep as text so diffs are readable
+*.cs text
+*.unity text
+*.meta text
+*.asset text
+*.mat text
+*.prefab text
+*.controller text
+*.anim text
+*.physicsMaterial2D text
+
+# Binary assets - never touch line endings
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.psd binary
+*.fbx binary
+*.dll binary
+*.exe binary

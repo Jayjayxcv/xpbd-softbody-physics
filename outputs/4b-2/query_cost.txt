@@ -1,0 +1,20 @@
+# query_cost
+# 2026-10-10 01:46:18 — Unity EditMode test, headless (no play mode)
+
+Nanoseconds per query: median of 5 runs of 1,000,000 queries, points within 5 mm of the surface.
+Plain C# in the Unity editor (Mono, no Burst), single thread. For scale, 4b-1 measured about 290 ns per constraint update.
+
+ONE PIECE (closed form, no blending)
+  sphere                203 ns
+  capsule               283 ns
+  rounded cylinder      361 ns
+  rounded prism        1527 ns
+
+WHOLE BONES (smooth union).  'direct' = share of queries answered by the nearest piece alone, with no correction needed.
+                      no correction   1 step from point   +1 on surface   +2 on surface (default)   direct
+  Femur                         573 ns            577 ns            621 ns            672 ns      93%
+  Tibia                        1932 ns           1954 ns           3505 ns           5126 ns      20%
+  Patella                       372 ns            370 ns            367 ns            370 ns     100%
+  whole knee (3 bones)         3089 ns         3092 ns         3675 ns         4264 ns
+
+The whole-knee figure asks all three bones for every point. A particle that remembers its bone (the hint) pays one bone's cost.

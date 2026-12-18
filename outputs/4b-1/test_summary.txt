@@ -1,0 +1,12 @@
+FINISHED all: 11 passed, 0 failed, 0 skipped; 981.8 s wall time
+  Passed   SingleBlob_DropsAndSettles_WithoutInverting  (3.7 s)
+  Passed   SizeComparison_SameMaterial_AndFirmnessScaledWithSize  (132.2 s)
+  Passed   HangingBlob_RestShape_DoesNotDependOnDamping  (7.1 s)
+  Passed   HangingBlob_Sag_BarelyChangesWithMeshResolution  (432.1 s)
+  Passed   HangingBlob_Sag_BarelyChangesWithSubstepCount  (402.5 s)
+  Passed   BoxMesh_TetsFillIt_AndSurfaceIsClosedAndOutward(0.0f)  (0.0 s)
+  Passed   BoxMesh_TetsFillIt_AndSurfaceIsClosedAndOutward(0.6f)  (0.0 s)
+  Passed   SingleSpring_SettlesAt_mgAlpha_AtAnySubstepCount  (0.0 s)
+  Passed   SquashedTet_NeverInverts  (0.2 s)
+  Passed   HangingWeight_SettlesOnTheCurve_AndNeverPassesTheHardLimit  (0.5 s)
+  Passed   SettledForce_IsContinuous_AcrossEachTierBoundary  (0.0 s)

@@ -1,0 +1,39 @@
+# resolution_independence
+# 2026-10-10 01:35:44 — Unity EditMode test, headless (no play mode)
+
+Hanging box 0.3 x 0.6 x 0.3, n x 2n x n cells, top face pinned, 32 substeps.
+Pass: sag at n = 4 and n = 8 differs by < 10% with per-element compliance,
+and by > 25% in the edge control (one compliance for every edge), so the test can fail.
+'wave' = elements a pressure wave crosses per substep (see substep_independence).
+
+Material: jelly (default, K/E = 10)
+  per-element compliance (alpha = R^2 / (M V)):
+     cells  sag      vs n=8    wave     settled in   wall time
+         3  0.14044   -15.68%    0.18       10.0 s    4580 ms
+         4  0.15026    -9.78%    0.24       10.4 s   10525 ms
+         6  0.16145    -3.06%    0.36       10.8 s   35874 ms
+         8  0.16655     0.00%    0.48       11.2 s   88118 ms
+  4 vs 8: 9.78%
+
+Material: fat-like (K/E = 50)
+  per-element compliance (alpha = R^2 / (M V)):
+     cells  sag      vs n=8    wave     settled in   wall time
+         3  0.12489   -21.70%    0.40        9.9 s    4518 ms
+         4  0.13544   -15.08%    0.54        9.6 s    9849 ms
+         6  0.15104    -5.30%    0.81       10.5 s   35016 ms
+         8  0.15950     0.00%    1.08       11.3 s   87205 ms
+  4 vs 8: 15.08%
+
+Controls, jelly (default, K/E = 10), matched to the n = 4 mesh's mean per-element values:
+  A. one compliance for every edge (6.375E-003); volume per element as normal
+     cells  sag      vs n=8    wave     settled in   wall time
+         4  0.16351    26.15%    0.24       11.0 s   11140 ms
+         8  0.12961     0.00%    0.48        9.3 s   71723 ms
+  4 vs 8: 26.15%
+  B. one compliance for every tet (2.813E-010); edges per element as normal
+     cells  sag      vs n=8    wave     settled in   wall time
+         4  0.15085   -13.74%    0.24       10.7 s   10823 ms
+         8  0.17487     0.00%    0.48       11.3 s   86884 ms
+  4 vs 8: 13.74%
+
+VERDICT: per-element 9.78% (< 10%) -> PASS; edge control 26.15% (> 25%) -> PASS; tet control 13.74% (reported)

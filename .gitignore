@@ -1,0 +1,56 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+# Source code that happens to live in a folder called Build
+!/Assets/Physics/Build/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.suo
+*.tmp
+*.unityproj
+*.DS_Store
+*.sln
+*.slnx
+*.csproj
+Thumbs.db
+
+# JetBrains
+.idea/
+*.user
+
+# Visual Studio
+.vs/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment / secrets
+.env
+.env.local
+secrets.json
+*.key
+*.pem
+
+# OS
+desktop.ini
+
+# IDE
+.vscode/
+*.sublime-*
+
+# Outputs
+outputs/build/
+outputs/dist/

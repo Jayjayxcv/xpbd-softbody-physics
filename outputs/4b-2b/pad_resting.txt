@@ -1,0 +1,24 @@
+# pad_resting
+# 2026-12-17 22:50:19 — Unity EditMode test, headless (no play mode)
+
+A pad resting on top of a level femur shaft under gravity, 3 s. Gaps are measured by the test after every substep.
+Pad: 36 x 36 x 12 mm, 147 particles, 360 tets, 49 contacts over 11.51 cm2, 16.68 g.
+Tissue: E 3000 Pa, K/E 10, tau 0.010 s; 32 substeps at 30 Hz.
+Interface: 1.0 mm thick, 100 kPa, hard limits at +/-0.5 mm.
+Rigid substrate only: the correction shared with a soft surface's particles is written but untested until 4b-3.
+
+                                       worst over the whole run        at rest (after 3 s)
+                                       penetration    lift-off         penetration    lift-off     still moving   centre moved
+A  held by friction 0.5                    2.59 um       0.00 um          2.09 um       0.00 um        8.3 um/s        1.8 um
+B  no friction, sides tethered             4.38 um       2.69 um          3.76 um       2.10 um      102.4 um/s     5915.8 um
+CONTROL  B, interface 100x softer        375.68 um     156.83 um        300.51 um     130.36 um      640.5 um/s     6336.0 um
+
+Inverted tets at any substep: A 0, B 0, control 0 (pass: 0).
+Force balance, run B: weight 163.654 mN; contacts carry 188.273 mN upward; strings 39.2542 mN. Residual 0.078% of the weight (pass < 1%).
+Run A: contacts carry 88.53% of the weight along their normals; friction carries the other 11.47% (reported).
+Run B's centre moved 5.9 mm (pass < 18, half the pad's width). Tied only at its two sides, a pad this soft settles to one side,
+stretched from the side that holds it. With friction it stays where it was put (pass < 2 mm).
+CONTROL: at rest the softer interface sits 79.8x as deep (must be 50x to 200x).
+Query accuracy guard: no contact acted further than 0.198 mm from the surface (limit 2 mm).
+
+RESULT (runs A and B): worst penetration 4.38 um, worst lift-off 2.69 um. Pass: both inside the hard limits, 500 um.

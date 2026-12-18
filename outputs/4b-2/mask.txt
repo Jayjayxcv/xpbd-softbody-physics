@@ -1,0 +1,7 @@
+# mask
+# 2026-12-17 22:50:22 — Unity EditMode test, headless (no play mode)
+
+Femur with the condyle masked vs a bone built from the shaft alone, 2000 points near the knee: worst difference 0.0000000 mm.
+CONTROL at the valley's deepest point: blended value 0.00001 mm (on the surface), masked value 1.704 mm.
+A mask applied after the blend would have returned the blended value.
+All pieces masked: Sample returns false.

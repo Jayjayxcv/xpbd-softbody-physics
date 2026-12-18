@@ -1,0 +1,131 @@
+# contact_single_particle
+# 2026-12-17 22:50:19 — Unity EditMode test, headless (no play mode)
+
+One particle (2 kg, standing for 1 cm2) on the femur, loaded along the surface normal for 6 s.
+Interface: the default. 1 mm thick, 100 kPa, rest at the surface, hard at +/-50% of the thickness.
+So: 10 N per mm of gap, and never past 0.5 mm, which is reached at 5 N.
+Load positive = pressed in (negative gap); negative = pulled off (positive gap). Gaps in micrometres.
+Expected gap is written out by hand in the test, not read from the solver's curve.
+Pass: settled gap within 1% of expected; contact force within 1% of the load; never past 0.5 mm by more than 1 um;
+      gap no longer changing (under 0.1 mm/s).
+The valley spot is pressed only: pulling a particle off a hollow with a fixed-direction force is unstable.
+Rigid substrates only: the correction shared with a soft surface's particles is written but untested until 4b-3.
+
+Site: shaft front, 4 substeps
+    load N   expected um   settled um    error %   force N   gap still moving, um/s   wandered, um
+      0.25        -25.00       -25.00      0.002     0.250                     0.05           0.00
+     -0.25         25.00        25.00      0.002    -0.250                     0.05           0.39
+      0.50        -50.00       -50.00      0.002     0.500                     0.00           0.00
+     -0.50         50.00        50.00      0.002    -0.500                     0.00           0.76
+      1.00       -100.00      -100.00      0.002     1.000                     0.05           0.00
+     -1.00        100.00       100.00      0.002    -1.000                     0.05           1.49
+      2.00       -200.00      -200.00      0.000     2.000                     0.00           0.00
+     -2.00        200.00       200.00      0.000    -2.000                     0.00           2.84
+      3.00       -300.00      -300.00      0.001     3.000                     0.03           0.00
+     -3.00        300.00       300.00      0.001    -3.000                     0.03           4.23
+      4.00       -400.00      -400.00      0.000     4.000                     0.08           0.00
+     -4.00        400.00       400.00      0.000    -4.000                     0.03           5.58
+      4.90       -490.00      -490.00      0.000     4.900                     0.06           0.00
+     -4.90        490.00       490.00      0.000    -4.900                     0.01           6.65
+      5.50       -500.00      -500.00      0.001     5.500                     0.38           0.00
+     -5.50        500.00       500.00      0.000    -5.500                     0.41           7.58
+      8.00       -500.00      -500.00      0.000     8.000                     0.20           0.00
+     -8.00        500.00       500.00      0.001    -8.000                     0.21          10.72
+     12.00       -500.00      -500.00      0.000    12.000                     0.25           0.00
+    -12.00        500.00       500.00      0.001   -12.000                     0.01          15.85
+
+Site: shaft front, 8 substeps
+    load N   expected um   settled um    error %   force N   gap still moving, um/s   wandered, um
+      0.25        -25.00       -25.00      0.002     0.250                     0.04           0.00
+     -0.25         25.00        25.00      0.002    -0.250                     0.04           0.39
+      0.50        -50.00       -50.00      0.002     0.500                     0.01           0.00
+     -0.50         50.00        50.00      0.002    -0.500                     0.01           0.78
+      1.00       -100.00      -100.00      0.002     1.000                     0.03           0.00
+     -1.00        100.00       100.00      0.002    -1.000                     0.03           1.50
+      2.00       -200.00      -200.00      0.000     2.000                     0.02           0.00
+     -2.00        200.00       200.00      0.000    -2.000                     0.02           2.91
+      3.00       -300.00      -300.00      0.000     3.000                     0.00           0.00
+     -3.00        300.00       300.00      0.000    -3.000                     0.00           4.34
+      4.00       -400.00      -400.00      0.000     4.000                     0.03           0.00
+     -4.00        400.00       400.00      0.000    -4.000                     0.03           5.66
+      4.90       -490.00      -490.00      0.000     4.900                     0.00           0.00
+     -4.90        490.00       490.00      0.000    -4.900                     0.00           6.80
+      5.50       -500.00      -500.00      0.000     5.500                     0.11           0.00
+     -5.50        500.00       500.00      0.000    -5.500                     0.08           7.54
+      8.00       -500.00      -500.00      0.001     8.000                     0.31           0.00
+     -8.00        500.00       500.00      0.000    -8.000                     0.00          11.08
+     12.00       -500.00      -500.00      0.001    12.001                     0.67           0.00
+    -12.00        500.00       500.00      0.000   -12.000                     0.70          16.10
+
+Site: shaft front, 16 substeps
+    load N   expected um   settled um    error %   force N   gap still moving, um/s   wandered, um
+      0.25        -25.00       -25.00      0.002     0.250                     0.02           0.00
+     -0.25         25.00        25.00      0.002    -0.250                     0.02           0.39
+      0.50        -50.00       -50.00      0.002     0.500                     0.01           0.00
+     -0.50         50.00        50.00      0.002    -0.500                     0.01           0.78
+      1.00       -100.00      -100.00      0.002     1.000                     0.02           0.00
+     -1.00        100.00       100.00      0.002    -1.000                     0.02           1.51
+      2.00       -200.00      -200.00      0.000     2.000                     0.02           0.00
+     -2.00        200.00       200.00      0.000    -2.000                     0.02           2.92
+      3.00       -300.00      -300.00      0.001     3.000                     0.00           0.00
+     -3.00        300.00       300.00      0.001    -3.000                     0.00           4.29
+      4.00       -400.00      -400.00      0.000     4.000                     0.00           0.00
+     -4.00        400.00       400.00      0.000    -4.000                     0.00           5.63
+      4.90       -490.00      -490.00      0.000     4.900                     0.00           0.00
+     -4.90        490.00       490.00      0.000    -4.900                     0.00           6.86
+      5.50       -500.00      -500.00      0.000     5.500                     0.39           0.00
+     -5.50        500.00       500.00      0.000    -5.499                     0.67           7.69
+      8.00       -500.00      -500.00      0.000     7.998                     0.98           0.00
+     -8.00        500.00       500.00      0.001    -8.000                     0.61          11.29
+     12.00       -500.00      -500.00      0.000    12.000                     0.17           0.00
+    -12.00        500.00       500.00      0.000   -12.000                     0.61          16.57
+
+Site: valley, 4 substeps
+    load N   expected um   settled um    error %   force N   gap still moving, um/s   wandered, um
+      0.25        -25.00       -25.01      0.049     0.250                     0.34           0.00
+      0.50        -50.00       -49.99      0.026     0.500                     0.04           0.01
+      1.00       -100.00       -99.99      0.008     1.000                     0.18           0.01
+      2.00       -200.00      -200.03      0.014     2.000                     0.26           0.03
+      3.00       -300.00      -300.00      0.001     3.000                     0.13           0.04
+      4.00       -400.00      -400.00      0.000     4.000                     0.26           0.06
+      4.90       -490.00      -490.00      0.000     4.900                     0.29           0.06
+      5.50       -500.00      -500.01      0.002     5.499                     1.45           0.06
+      8.00       -500.00      -499.99      0.001     8.000                     0.32           0.06
+     12.00       -500.00      -500.00      0.001    12.000                     0.73           0.05
+
+Site: valley, 8 substeps
+    load N   expected um   settled um    error %   force N   gap still moving, um/s   wandered, um
+      0.25        -25.00       -25.01      0.049     0.250                     0.11           0.00
+      0.50        -50.00       -49.99      0.026     0.500                     0.06           0.01
+      1.00       -100.00       -99.99      0.007     1.000                     0.03           0.01
+      2.00       -200.00      -199.99      0.004     2.000                     0.05           0.03
+      3.00       -300.00      -299.98      0.008     3.000                     0.17           0.04
+      4.00       -400.00      -400.00      0.001     4.000                     0.06           0.05
+      4.90       -490.00      -489.96      0.007     4.900                     0.11           0.06
+      5.50       -500.00      -499.99      0.002     5.498                     0.54           0.07
+      8.00       -500.00      -499.99      0.002     8.002                     1.38           0.07
+     12.00       -500.00      -499.99      0.002    12.000                     2.28           0.07
+
+Site: valley, 16 substeps
+    load N   expected um   settled um    error %   force N   gap still moving, um/s   wandered, um
+      0.25        -25.00       -25.01      0.049     0.250                     0.00           0.00
+      0.50        -50.00       -50.02      0.046     0.500                     0.17           0.01
+      1.00       -100.00       -99.99      0.008     1.000                     0.09           0.01
+      2.00       -200.00      -199.99      0.004     2.000                     0.09           0.03
+      3.00       -300.00      -299.98      0.008     3.000                     0.14           0.04
+      4.00       -400.00      -400.00      0.000     4.000                     0.01           0.06
+      4.90       -490.00      -490.01      0.001     4.900                     0.13           0.07
+      5.50       -500.00      -499.99      0.001     5.497                     2.14           0.07
+      8.00       -500.00      -500.00      0.001     7.988                     6.07           0.07
+     12.00       -500.00      -500.03      0.007    11.977                    12.47           0.07
+
+Worst error at  4 substeps: 0.049%
+Worst error at  8 substeps: 0.049%
+Worst error at 16 substeps: 0.049%
+RESULT: worst error 0.049% (pass < 1%); worst force error 0.195% (pass < 1%);
+        furthest past the hard limit 0.033 um (pass <= 1); gap still moving at most 12.47 um/s (pass < 100).
+Shaft: gap from the query vs displacement along the spot's normal differ by at most 0.002 um.
+Largest wander along the surface in 6 s: 16.57 um. A pulled particle has no friction, and along the shaft nothing pulls it back,
+so float rounding in the normal (about 1e-7 of the load) is free to move it. Reported, not asserted.
+CONTROL: 0.5 N on half the area settles at -100.00 um against -50.00 um: ratio 1.9999 (must be 2 within 1%).
+Query accuracy guard: the contact never acted further than 1.107 mm from the surface (limit 2 mm).

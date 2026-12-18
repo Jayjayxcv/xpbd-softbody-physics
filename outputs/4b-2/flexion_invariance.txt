@@ -1,0 +1,9 @@
+# flexion_invariance
+# 2026-12-17 22:50:21 — Unity EditMode test, headless (no play mode)
+
+40 points fixed in each bone, flexion -5 to 140 deg in 1 deg steps, rig placed off-origin and tilted.
+Pass marks: distance and closest point 0.005 mm, normal 0.01 deg (float rounding through the pose).
+
+Tibia    worst change over the sweep: distance 0.00017 mm, closest point 0.00054 mm, normal 0.00045 deg
+Patella  worst change over the sweep: distance 0.00005 mm, closest point 0.00007 mm, normal 0.00029 deg
+CONTROL  a femur-fixed point seen by the tibia: distance ranges over 109.95 mm across the sweep (must exceed 5 mm).

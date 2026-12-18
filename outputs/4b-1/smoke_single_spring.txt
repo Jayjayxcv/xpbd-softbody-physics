@@ -1,0 +1,13 @@
+# smoke_single_spring
+# 2026-12-17 22:50:27 — Unity EditMode test, headless (no play mode)
+
+mass 2.00, alpha 0.01000, expected stretch m*g*alpha = 0.196200
+10 s of simulated time at 30 Hz; tolerance 0.5% of the expected stretch.
+
+substeps  error at origin  error 100 units out (reported, not asserted)
+       1       -0.0000007       -0.0000254
+       2        0.0000047        0.0001806
+       4        0.0000261       -0.0017420
+       8        0.0000544       -0.0040690
+      16        0.0001106        0.0258764
+      32       -0.0003363       -0.0338923

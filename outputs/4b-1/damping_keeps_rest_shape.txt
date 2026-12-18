@@ -1,0 +1,12 @@
+# damping_keeps_rest_shape
+# 2026-10-10 01:28:08 — Unity EditMode test, headless (no play mode)
+
+Hanging box, 4 x 8 x 4 cells, default material except tau, 8 substeps.
+Pass: settled sag within 0.5% across tau.
+
+     tau  sag      vs tau=0.01  settled in
+   0.002  0.15537      0.329%  17.6 s
+   0.010  0.15486      0.000%  8.4 s
+   0.050  0.15501      0.098%  3.6 s
+
+VERDICT: worst 0.329% -> PASS

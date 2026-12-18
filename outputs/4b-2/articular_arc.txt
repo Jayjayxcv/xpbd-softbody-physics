@@ -1,0 +1,8 @@
+# articular_arc
+# 2026-12-17 22:50:19 — Unity EditMode test, headless (no play mode)
+
+Femur vs condyle alone, on the arc facing the tibia from -10 to 145 deg (5 deg beyond each limit),
+across the flat width of the condyle, at the surface and at the cartilage gap.
+
+blend 7.0 mm: worst difference 0.000027 mm (at 12 deg). Pass mark 0.0010 mm.
+CONTROL blend 21.0 mm: worst difference 11.9692 mm (at 145 deg). Must exceed the pass mark.

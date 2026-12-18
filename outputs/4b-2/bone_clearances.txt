@@ -1,0 +1,43 @@
+# bone_clearances
+# 2026-12-17 22:50:21 — Unity EditMode test, headless (no play mode)
+
+Smallest surface-to-surface distance between bones, mm. Negative would mean overlap.
+Joint space should equal the cartilage gap (3.0 mm) at every angle. The kneecap's set standoff is 4.5 mm.
+
+Joint space = plateau to condyle (the femur's shaft masked out). The plateau's distance to the femur SHAFT is a separate column:
+that pair is not a joint and must never touch.
+
+flexion   joint space   plateau to femur shaft   shin to femur   kneecap to femur   kneecap to tibia
+     -5        3.0001                   36.715          58.724              3.501             39.880
+      0        3.0002                   37.647          58.724              4.186             42.074
+      5        3.0001                   38.467          58.724              4.500             44.218
+     10        3.0002                   39.172          58.724              4.500             46.328
+     15        3.0002                   39.728          58.724              4.500             48.411
+     20        3.0002                   40.137          58.724              4.500             50.464
+     25        3.0002                   40.420          58.724              4.500             52.462
+     30        3.0002                   40.557          58.724              4.500             54.427
+     35        3.0002                   40.573          58.724              4.500             56.359
+     40        3.0001                   40.470          58.724              4.500             58.245
+     45        3.0001                   40.201          58.724              4.500             60.095
+     50        3.0002                   39.737          58.724              4.500             61.900
+     55        3.0002                   39.155          58.724              4.500             63.653
+     60        3.0002                   38.458          58.724              4.500             65.367
+     65        3.0002                   37.646          58.724              4.500             67.035
+     70        3.0002                   36.721          58.724              4.500             68.652
+     75        3.0002                   35.687          58.724              4.500             70.227
+     80        3.0002                   34.447          58.724              4.500             71.749
+     85        3.0002                   33.104          58.724              4.500             73.224
+     90        3.0002                   31.663          58.724              4.500             74.647
+     95        3.0002                   30.128          58.724              4.500             76.022
+    100        3.0002                   28.483          58.724              4.500             77.337
+    105        3.0002                   26.727          58.724              4.500             78.598
+    110        3.0002                   24.700          58.724              4.500             79.810
+    115        3.0002                   22.182          58.724              4.500             80.973
+    120        3.0001                   19.052          58.724              4.500             82.083
+    125        3.0002                   15.533          55.613              4.500             83.132
+    130        3.0001                   11.457          48.620              4.500             84.114
+    135        3.0002                    6.966          41.144              4.500             85.045
+    140        3.0002                    2.109          33.244              4.500             85.923
+
+Joint space: 3.0001 to 3.0002 mm. Smallest plateau-to-femur-shaft: 2.109 mm. Smallest shin-to-femur: 33.244 mm.
+Smallest kneecap-to-femur: 3.501 mm. Smallest kneecap-to-tibia: 39.880 mm.

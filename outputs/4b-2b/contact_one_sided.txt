@@ -1,0 +1,9 @@
+# contact_one_sided
+# 2026-12-17 22:50:19 — Unity EditMode test, headless (no play mode)
+
+One particle on the front of the femur shaft, 8 substeps. Collision curve = no upper bound.
+Rigid substrates only: the correction shared with a soft surface's particles is written but untested until 4b-3.
+
+Pressed with 3 N:  settles at -300.00 um (expected -300.00), force 3.000 N.
+Pulled with 4 N:   after 0.5 s it is 252.08 mm off the surface (free flight: 250.00 mm), contact force 0.000000 N, never acted beyond 0.000 um.
+CONTROL, layer curve, pulled with 4 N: held at 400.00 um (expected 400.00), force -4.000 N.

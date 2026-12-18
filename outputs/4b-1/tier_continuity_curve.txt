@@ -1,0 +1,12 @@
+# tier_continuity_curve
+# 2026-10-10 01:46:19 — Unity EditMode test, headless (no play mode)
+
+Curve: rest band ±5%, +3x from ±20%, hard ±50%; rest 1, modulus 100.
+Force scale (just inside the hard limit): 134.996. Pass: jump < 1e-3 of scale.
+A continuous force has a jump that shrinks in proportion to eps; a real jump would not.
+
+boundary  force inside  force on  force outside  jump(eps=1e-3)  jump(eps=1e-4)
+    0.80       14.9900   15.0000        15.0400         0.49999         0.05001
+    0.95        0.0000    0.0000         0.0100         0.10000         0.01000
+    1.05        0.0000    0.0000        -0.0100         0.10000         0.01000
+    1.20      -14.9900  -15.0000       -15.0400         0.50002         0.05001

@@ -1,0 +1,11 @@
+# floor_squashed_tet
+# 2026-10-10 01:18:31 — Unity EditMode test, headless (no play mode)
+
+The 4b-1 press, unchanged: one tet, edge 0.10, squeezed to 10% of its height over 1 s and held 2 s. Hard volume floor at 0.30 of rest volume.
+NEW = two plane substrates touched through the contact constraint. OLD = two FloorPlanes. V/V0 after every substep.
+
+material                     NEW: smallest   held at      OLD: smallest   held at
+default (K/E = 10)                  0.3000    0.3005             0.3000    0.3005
+weak volume (K/E = 0.1)             0.3000    0.3013             0.3000    0.3013
+
+Pass, on the new plates: never inverted; the weak-volume tet reaches its floor (under 0.32) and does not go through it (over 0.299).

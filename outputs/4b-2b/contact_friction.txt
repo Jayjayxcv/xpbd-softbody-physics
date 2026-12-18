@@ -1,0 +1,46 @@
+# contact_friction
+# 2026-12-17 22:50:19 — Unity EditMode test, headless (no play mode)
+
+One particle (10 g, standing for 1 cm2) on a slope, friction coefficient 0.5, default interface (1 mm, 100 kPa), one-sided.
+Friction angle = atan(0.5) = 26.57 deg.
+HOLD: movement down the slope between 1 s and 2 s. Pass: under 1 um. (Friction on velocities alone would creep 14,000 um at 20 deg, 8 substeps.)
+      'first slip' is movement in the first second, while the particle sinks into the contact and its pressing force builds up.
+SLIDE: acceleration down the slope between 0.2 s and 0.4 s, against g(sin - mu cos). Pass: within 2%.
+Rigid substrates only: the correction shared with a soft surface's particles is written but untested until 4b-3.
+
+surface       angle  substeps   expectation          measured                         first slip
+plane            20         4   holds                creep    0.0000 um                  0.00 um
+plane            20         8   holds                creep    0.0000 um                  0.00 um
+plane            20        16   holds                creep    0.0000 um                  0.00 um
+plane            25         4   holds                creep    0.0000 um                  0.00 um
+plane            25         8   holds                creep    0.0000 um                  0.00 um
+plane            25        16   holds                creep    0.0000 um                  2.31 um
+plane            28         4   slides at 0.2747 m/s2   0.2747 m/s2 (0.001% off)
+plane            28         8   slides at 0.2747 m/s2   0.2746 m/s2 (0.006% off)
+plane            28        16   slides at 0.2747 m/s2   0.2747 m/s2 (0.002% off)
+plane            35         4   slides at 1.6088 m/s2   1.6088 m/s2 (0.001% off)
+plane            35         8   slides at 1.6088 m/s2   1.6089 m/s2 (0.001% off)
+plane            35        16   slides at 1.6088 m/s2   1.6090 m/s2 (0.007% off)
+femur shaft      20         4   holds                creep    0.0009 um                  0.00 um
+femur shaft      20         8   holds                creep    0.0004 um                  0.00 um
+femur shaft      20        16   holds                creep    0.0001 um                  0.00 um
+femur shaft      25         4   holds                creep    0.0005 um                  0.00 um
+femur shaft      25         8   holds                creep    0.0001 um                  0.00 um
+femur shaft      25        16   holds                creep    0.0000 um                  2.32 um
+femur shaft      28         4   slides at 0.2747 m/s2   0.2747 m/s2 (0.002% off)
+femur shaft      28         8   slides at 0.2747 m/s2   0.2746 m/s2 (0.005% off)
+femur shaft      28        16   slides at 0.2747 m/s2   0.2746 m/s2 (0.004% off)
+femur shaft      35         4   slides at 1.6088 m/s2   1.6088 m/s2 (0.000% off)
+femur shaft      35         8   slides at 1.6088 m/s2   1.6088 m/s2 (0.000% off)
+femur shaft      35        16   slides at 1.6088 m/s2   1.6087 m/s2 (0.007% off)
+
+CONTROL no friction, plane        20 deg,  4 substeps: slides at 3.3552 m/s2 (g sin = 3.3552, 0.000% off)
+CONTROL no friction, plane        20 deg,  8 substeps: slides at 3.3552 m/s2 (g sin = 3.3552, 0.002% off)
+CONTROL no friction, plane        20 deg, 16 substeps: slides at 3.3547 m/s2 (g sin = 3.3552, 0.015% off)
+CONTROL no friction, femur shaft  20 deg,  4 substeps: slides at 3.3552 m/s2 (g sin = 3.3552, 0.000% off)
+CONTROL no friction, femur shaft  20 deg,  8 substeps: slides at 3.3552 m/s2 (g sin = 3.3552, 0.000% off)
+CONTROL no friction, femur shaft  20 deg, 16 substeps: slides at 3.3548 m/s2 (g sin = 3.3552, 0.012% off)
+
+RESULT: worst creep while holding 0.0009 um in 1 s (pass < 1); worst sliding acceleration error 0.007% (pass < 2%).
+CONTROL: worst error without friction 0.015% (pass < 1%).
+Query accuracy guard (bone runs): the contact never acted further than 0.6583 mm from the surface (limit 2 mm).

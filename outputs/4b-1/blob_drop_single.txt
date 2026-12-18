@@ -1,0 +1,12 @@
+# blob_drop_single
+# 2026-10-10 01:23:38 — Unity EditMode test, headless (no play mode)
+
+Scene defaults: blob 0.40 wide, 6^3 cells, rounding 0.6, dropped from 0.60, 8 substeps, 30 Hz, 8 s.
+Material: E 120000 Pa, K/E 10, tau 0.010 s, density 1000.
+Height ratio = current height / rest height (1 = undeformed).
+
+  scale  touchdown  peak squash  wobble period  settled height  settle time (all < 0.01/s)
+    1.0     0.33 s        0.629        0.167 s          0.8784      8.00 s (whole scene)
+
+Most inverted tets at any step: 0 (pass: 0)
+Floor: a plane substrate through the contact constraint. Deepest floor penetration: 0.006651 (the hard volume floors have the last word over the contact, so tissue may clip for a substep on impact: TDD §3.4)

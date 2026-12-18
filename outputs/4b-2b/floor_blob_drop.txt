@@ -1,0 +1,22 @@
+# floor_blob_drop
+# 2026-10-10 01:27:50 — Unity EditMode test, headless (no play mode)
+
+The 4b-1 blob drop: blob 0.40 m wide, 6^3 cells, dropped from 0.60 m, 8 substeps, 30 Hz, 8 s,
+E 120000 Pa, K/E 10, floor friction 0.5.
+The floor is a plane substrate touched through the contact constraint (default interface: 1 mm, 100 kPa, one-sided).
+'recorded' = this drop on 2026-10-10. 'old FloorPlane' = the 4b-1 stopgap's result on the same day, for the record;
+the two ran side by side then (floor_blob_drop_side_by_side_2026-10-10.txt) and FloorPlane has since been removed.
+Height ratio = current height / rest height (1 = undeformed).
+
+                                   now         recorded    difference    old FloorPlane    CONTROL 1 m thick interface
+touchdown                            0.33 s                                                         0.33 s
+peak squash (lowest height ratio)    0.6292      0.6292        0.00%          0.6291          0.7549
+resting height ratio                 0.8784      0.8784        0.00%          0.8783          0.9215
+wobble period                       0.167 s                                                        0.167 s
+height still varying, last second   0.00018                                                       0.00553
+most inverted tets at any step            0                                                             0
+deepest below the floor             6.65 mm                                                    184.06 mm
+
+Pass: 0 inverted tets; height settled (varying under 0.005 in the last second); peak squash and resting height within 1% of the record.
+CONTROL: the 1 m interface is 20.0% off the record on its worse figure (must exceed 10%).
+The depth below the floor on impact is the hard volume floors winning over the contact for a substep, as in 4b-1 (TDD §3.4).

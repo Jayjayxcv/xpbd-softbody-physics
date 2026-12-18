@@ -1,0 +1,22 @@
+# tet_never_inverts
+# 2026-12-17 22:50:27 — Unity EditMode test, headless (no play mode)
+
+One tet, edge 0.10, hard volume floor at 0.30 of rest volume, hard tier re-projected up to 4 times per substep.
+Substep 0.004167 s (8 per 30 Hz step); max speed 24.0 units/s = one edge per substep.
+Volume checked after every substep. Pass: always > 0 (never inverted).
+Weak-volume material must also actually reach the floor (min < 0.32), or the floor went untested.
+Case A's plates are plane substrates touched through the contact constraint (since 4b-2b).
+
+Material: default (K/E = 10)
+  case                                   min V/V0   (floor 0.30)
+  A. pressed to 10% height, held 2 s      0.3000     held at 0.3005
+  B. random velocities, 100 trials, 1 s   0.3110
+  C. apex driven through base, 1 s        0.4193
+
+Material: weak volume (K/E = 0.1)
+  case                                   min V/V0   (floor 0.30)
+  A. pressed to 10% height, held 2 s      0.3000     held at 0.3013
+  B. random velocities, 100 trials, 1 s   0.3000
+  C. apex driven through base, 1 s        0.3010
+
+VERDICT: PASS

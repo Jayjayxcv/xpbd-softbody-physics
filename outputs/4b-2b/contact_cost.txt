@@ -1,0 +1,16 @@
+# contact_cost
+# 2026-10-10 01:27:43 — Unity EditMode test, headless (no play mode)
+
+Nanoseconds per contact: median of 5 runs of 1,000,000, points within 0.3 mm of the surface.
+Plain C# in the Unity editor (Mono, no Burst), single thread. For scale, 4b-1 measured about 290 ns per distance or volume update.
+'whole contact' is the three parts run together as the solver's loop runs them, timed directly, not added up.
+Friction coefficient 0.5; friction only does work on the half of the points that are being pushed out.
+
+substrate       query   normal update   friction   whole contact   query's share   empty loop
+plane             56 ns          165 ns     147 ns          305 ns             18%        18 ns
+femur            816 ns          169 ns     151 ns         1071 ns             76%        14 ns
+tibia           5378 ns          171 ns     148 ns         5703 ns             94%        14 ns
+patella          527 ns          177 ns     149 ns          789 ns             67%        14 ns
+
+Every figure has the empty loop (resetting the particle and the multipliers) already taken off.
+The tibia's query is the costly one: its shin crest is a rounded prism, and most of its surface lies near a blend (4b-2).

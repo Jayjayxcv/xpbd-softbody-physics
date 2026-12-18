@@ -1,0 +1,31 @@
+# blob_drop_size_comparison
+# 2026-10-10 01:26:04 — Unity EditMode test, headless (no play mode)
+
+The same blob at 0.5x, 1x and 2x, drop heights scaled to match: each is a scaled copy
+of the same event, so differences come from physics, not setup. 10 s each.
+Physical expectation with the same material: relative sag grows in proportion to size,
+and wobble period grows in proportion to size.
+Run at 40 substeps, as the scene bakes it: the 0.5x blob's elements are smallest, and at
+8 substeps its stiff volume is under-resolved (a pressure wave crosses ~4 elements per
+substep), which makes it behave softer than its material. The 8-substep run shows that bias.
+
+Same material at every size (default, toggle OFF), 40 substeps:
+  scale  touchdown  peak squash  wobble period  settled height  settle time (all < 0.01/s)
+    0.5     0.23 s        0.785        0.100 s          0.9243      6.07 s (whole scene)
+    1.0     0.33 s        0.656        0.133 s          0.8934      6.07 s (whole scene)
+    2.0     0.47 s        0.542        0.267 s          0.8441      6.07 s (whole scene)
+  inverted tets at any step: 0
+
+Firmness scaled with size (the alternative style setting, toggle ON), 40 substeps:
+  scale  touchdown  peak squash  wobble period  settled height  settle time (all < 0.01/s)
+    0.5     0.23 s        0.665        0.100 s          0.8926      6.63 s (whole scene)
+    1.0     0.33 s        0.656        0.133 s          0.8934      6.63 s (whole scene)
+    2.0     0.47 s        0.634        0.200 s          0.8935      6.63 s (whole scene)
+  inverted tets at any step: 0
+
+Same material at every size (default, toggle OFF), 8 substeps:
+  scale  touchdown  peak squash  wobble period  settled height  settle time (all < 0.01/s)
+    0.5     0.23 s        0.646        0.100 s          0.8972     10.00 s (whole scene)
+    1.0     0.33 s        0.629        0.167 s          0.8784     10.00 s (whole scene)
+    2.0     0.47 s        0.537        0.233 s          0.8380     10.00 s (whole scene)
+  inverted tets at any step: 0

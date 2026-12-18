@@ -1,0 +1,28 @@
+# pad_underside
+# 2026-12-17 22:50:13 — Unity EditMode test, headless (no play mode)
+
+A pad on the underside of a femur shaft tilted 30 degrees, under gravity. Gaps are measured by the test after every substep.
+Pad: 36 x 36 x 12 mm, 147 particles, 360 tets, 49 contacts over 11.51 cm2, 16.68 g.
+Tissue: E 3000 Pa, K/E 10, tau 0.010 s; 32 substeps at 30 Hz.
+Interface: 1.0 mm thick, 100 kPa, hard limits at +/-0.5 mm.
+TEMPORARY tether: the pad hangs from its up-slope end. Each underside particle in that end row has a string, 10 mm long,
+from an anchor further up the bone; 100 N/m all together; free when shorter than rest, hard limit at +50%.
+Tied at an end, as a muscle is at its origin (developer, 2026-10-10). Test scaffolding; the tether system (4b-5, 4c) replaces it.
+(One string on the centre particle alone was tried first. It put the whole along-bone weight through one node of 3 kPa tissue,
+ crushed the next tet to its volume floor, and the floor pushed that particle 1.2 mm into the bone. A tether needs a row, not a point.)
+Rigid substrate only: the correction shared with a soft surface's particles is written but untested until 4b-3.
+
+1. Untethered, no upper bound (one-sided), 0.3 s:  the centre ends 383.6 mm from the bone (pass > 50). Largest pull-back any contact applied: 0.000000 mN (pass: exactly 0).
+2. Tethered, upper bound (two-sided), 3 s:         stays on: worst lift-off 8.07 um, worst penetration 0.95 um (pass: inside 500 um).
+                                                   stays put: the tied end row moved 1.319 mm along the bone (pass < 5, the strings' reach);
+                                                   the centre moved 6.878 mm (pass < 18, half the pad's length): that is the soft pad
+                                                   stretching as it hangs from its end. Still moving at 203.6 um/s.
+3. CONTROL untethered, two-sided:                  stays on: worst lift-off 2.44 um, worst penetration 0.00 um; but slid 60.3 mm along the bone (pass > 50).
+
+Force balance, run 2. Weight 163.654 mN.
+   tether tension 81.757 mN against weight x sin 30 = 81.827 mN (0.09% off; pass < 2%)
+   contacts hold  137.732 mN against weight x cos 30 = 141.728 mN (2.82% off; pass < 5%)
+      The contacts need not carry all of it: on the pad's flanks gravity also pulls round the bone, and the strings there take that share.
+   all three forces together leave 0.263% of the weight unbalanced (pass < 1%). This is the exact check.
+Inverted tets at any substep: 0, 0, 0 (pass: 0).
+Query accuracy guard (two-sided runs): no contact acted further than 0.595 mm from the surface (limit 2 mm).

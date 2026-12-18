@@ -1,0 +1,23 @@
+# valley_smoothness
+# 2026-12-17 22:50:27 — Unity EditMode test, headless (no play mode)
+
+Femur, back of the bone, shaft down onto the condyle. Units: metres (1 unit = 1 m), so real size = scene size.
+Blend width k = 7.0 mm. Turn rate = largest angle between neighbouring normals / step.
+Rates in degrees per mm; multiply by 1000 for degrees per scene unit.
+Pass: rate at the surface <= 8.0 deg/mm and unchanged (within 15%) when the step halves; control must double (>= 1.8x).
+
+                         SMOOTH UNION                                    CONTROL: PLAIN UNION
+slice z (mm)  height    rate @0.1mm  rate @0.05mm  ratio      jump (deg)  rate @0.1mm  rate @0.05mm  ratio
+           0  surface         5.743         5.745  1.000           68.61        686.1        1372.2  2.000
+           0  1 mm up         5.737         5.740  1.001           67.74        677.4        1354.7  2.000
+           8  surface         6.079         6.080  1.000           71.22        712.2        1424.4  2.000
+           8  1 mm up         6.073         6.077  1.001           70.37        703.7        1407.4  2.000
+          -8  surface         6.079         6.080  1.000           71.22        712.2        1424.4  2.000
+          -8  1 mm up         6.073         6.077  1.001           70.37        703.7        1407.4  2.000
+          16  surface         7.019         7.023  1.001           78.46        784.0        1569.2  2.001
+          16  1 mm up         7.001         7.005  1.000           77.82        778.0        1556.4  2.000
+         -16  surface         7.019         7.023  1.001           78.46        784.0        1569.2  2.001
+         -16  1 mm up         7.001         7.005  1.000           77.82        778.0        1556.4  2.000
+
+RESULT: maximum turn rate at the surface, smooth union: 7.023 deg/mm = 7023 deg per scene unit.
+For scale: going round the femur shaft (radius 28.1 mm) the normal turns 2.04 deg/mm.

@@ -1,0 +1,26 @@
+# pad_valley
+# 2026-12-17 22:50:10 — Unity EditMode test, headless (no play mode)
+
+Down the back of the femur shaft, across the valley and onto the condyle, started at 0.25 m/s. No gravity, no friction.
+Kick = largest change of velocity in one substep (32 per 30 Hz step). Sideways = the part at right angles to travel. Units mm/s.
+Pad: 36 x 36 x 12 mm, 147 particles, 360 tets, 49 contacts over 11.51 cm2, 16.68 g.
+Tissue: E 3000 Pa, K/E 10, tau 0.010 s; 32 substeps at 30 Hz.
+Interface: 1.0 mm thick, 100 kPa, hard limits at +/-0.5 mm.
+Rigid substrate only: the correction shared with a soft surface's particles is written but untested until 4b-3.
+
+                                   SMOOTH UNION                            CONTROL: PLAIN UNION (a 69 deg corner)
+                                   sideways    whole    slowest   crossed    sideways    whole    slowest   crossed
+single particle                        6.40     6.41      242       yes       68.71   176.91       91       yes
+pad, centre of mass                    1.72     3.85      109       yes        5.83     8.76        2        NO
+pad, worst contact particle           29.41                                   342.16
+
+Single particle, smooth: predicted at most speed^2 x turn rate x h = 7.98 mm/s (turn rate 7.023 deg/mm from 4b-2).
+   measured 6.40 mm/s = 0.80x the prediction (pass <= 1.5x). Control is 10.7x the smooth figure (pass >= 5x).
+Pad, smooth: centre of mass 1.72 mm/s (pass <= 2.5), worst contact particle 29.41 mm/s (pass <= 40). Marks fixed at the first measurement.
+   Control: centre of mass 3.4x the smooth figure (pass >= 2x), worst contact particle 11.6x (pass >= 5x).
+   The pad's centre reached the condyle after 0.265 s; on the control it stalled in the corner and never did.
+   A contact particle's figure is larger than a lone particle's because its own tissue also pulls on it; the centre of mass feels the bone alone.
+
+Pad, smooth, over the whole crossing: worst penetration 15.5 um, worst lift-off 4.3 um, inverted tets 0.
+Pad, control:                         worst penetration 752.1 um, worst lift-off 19.9 um, inverted tets 0.
+Query accuracy guard: no contact acted further than 1.140 mm from the surface on the smooth bones (limit 2 mm); control 1.695 mm.
