@@ -51,7 +51,3 @@ This project was developed using a spec-driven, AI-assisted engineering workflow
    - `Assets/Physics/Demo/XpbdBlobTest.unity` — Soft-body drop and scale-comparison scene.
    - `Assets/Physics/Demo/KneeBonesAnalytic.unity` — Interactive analytic knee rig and Surface Nets mesh viewer.
 3. **Test Runner:** Open **Window → General → Test Runner**, select the **EditMode** tab, and run the `CharacterCreator.Physics.Tests` suite (note: full resolution/substep convergence benchmarks take ~20+ minutes; individual unit suites complete in seconds).
-
-## License
-
-MIT License — see [LICENSE](LICENSE).
